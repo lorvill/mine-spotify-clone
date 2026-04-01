@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { playlistService } from '../services/playlist-service.js'
-import { idParams } from '../schemas/request-data-schema.js'
+import { idParams, playlistTrackParams } from '../schemas/request-data-schema.js'
 
 export const playlistController = {
   async createPlaylist(req: Request, res: Response) {
@@ -14,9 +14,8 @@ export const playlistController = {
   },
 
   async getPlaylist(req: Request, res: Response) {
-    const { id } = req.params
-    const playlistId = Number(id)
-    const playlist = await playlistService.getById(playlistId)
+    const { id } = idParams.parse(req.params)
+    const playlist = await playlistService.getById(id)
     return res.json(playlist)
   },
 
@@ -38,5 +37,11 @@ export const playlistController = {
     const data = req.body
     const editPlaylist = await playlistService.editPlaylist(id, data)
     return res.json(editPlaylist)
+  },
+
+  async addTrackToPlaylist(req: Request, res: Response) {
+    const { playlistId, trackId } = playlistTrackParams.parse(req.params)
+    const addTrack = await playlistService.addTrack(playlistId, trackId)
+    return res.json(addTrack)
   }
 }

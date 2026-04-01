@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTrackStore } from '@/stores/trackStore.ts'
 import { secondsToMinutes } from '@/utils/secondsToMinutes.ts'
 import ThePlayer from '@/components/ui/ThePlayer.vue'
 import { usePlaylistQuery } from '@/queries/usePlaylistQuery.ts'
 import FileImageInput from '@/components/ui/FileImageInput.vue'
+import AlbumDropdown from '@/components/ui/dropdowns/AlbumDropdown.vue'
 
 const route = useRoute()
 const trackStore = useTrackStore()
@@ -65,38 +66,47 @@ const playlistTitle = computed(() => {
       </div>
 
       <hr class="w-full h-px bg-neutral-700 border-0 dark:bg-neutral-700 mb-5" />
-      <!--      <ul v-if="data.value">-->
-      <!--        <li-->
-      <!--          v-for="(track, index) in data.value"-->
-      <!--          :key="track.id"-->
-      <!--          class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-200/10 transition-colors cursor-pointer"-->
-      <!--          @mouseenter="hoverIndex = index"-->
-      <!--          @mouseleave="hoverIndex = null"-->
-      <!--          @click="trackStore.togglePlayPause(track, index, data.value)"-->
-      <!--        >-->
-      <!--          <div class="w-4 h-4 flex items-center justify-center">-->
-      <!--            <button v-if="hoverIndex === index">-->
-      <!--              <img-->
-      <!--                class="filter invert cursor-pointer"-->
-      <!--                :src="-->
-      <!--                  trackStore.isPlaying-->
-      <!--                    ? '/images/icons/pause.png'-->
-      <!--                    : '/images/icons/play-button-arrowhead.png'-->
-      <!--                "-->
-      <!--                alt="play/stop"-->
-      <!--              />-->
-      <!--            </button>-->
-      <!--            <span v-else class="text-neutral-400">{{ index + 1 }}</span>-->
-      <!--          </div>-->
+<!--      <ul>-->
+<!--        <li-->
+<!--          v-for="(track, index) in data.tracks"-->
+<!--          :key="track.id"-->
+<!--          class="track-row flex items-center justify-between p-2 mt-2 rounded-md hover:bg-neutral-900 transition-colors"-->
+<!--          @click="store.togglePlayPause(track, index, album.tracks, album)"-->
+<!--        >-->
+<!--          <div class="w-4 h-4 relative flex items-center justify-center">-->
+<!--            <span-->
+<!--              class="track-number text-neutral-400 absolute inset-0 flex items-center justify-center transition-opacity duration-150"-->
+<!--            >-->
+<!--              {{ index + 1 }}-->
+<!--            </span>-->
 
-      <!--          <div class="flex-1 ml-4">-->
-      <!--            <p class="text-white font-medium truncate">{{ track.name }}</p>-->
-      <!--            <p class="text-neutral-400 text-sm truncate"></p>-->
-      <!--          </div>-->
+<!--            <button-->
+<!--              class="play-pause-button cursor-pointer absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150"-->
+<!--              :class="{-->
+<!--                'is-active-playing': store.activeTrack?.id === track.id && store.isPlaying,-->
+<!--                'is-active-paused': store.activeTrack?.id === track.id && !store.isPlaying,-->
+<!--              }"-->
+<!--            >-->
+<!--              <img-->
+<!--                class="filter invert w-full h-full object-contain absolute inset-0 play-icon"-->
+<!--                src="/images/icons/play-button-arrowhead.png"-->
+<!--              />-->
+<!--              <img-->
+<!--                class="filter invert w-full h-full object-contain absolute inset-0 pause-icon"-->
+<!--                src="/images/icons/pause.png"-->
+<!--              />-->
+<!--            </button>-->
+<!--          </div>-->
 
-      <!--          <span class="text-neutral-400 text-sm">{{ secondsToMinutes(track.duration) }}</span>-->
-      <!--        </li>-->
-      <!--      </ul>-->
+<!--          <div class="flex-1 ml-4">-->
+<!--            <p class="text-white font-medium truncate">{{ track.title }}</p>-->
+<!--            <p class="text-neutral-400 text-sm truncate">{{ album.title }}</p>-->
+<!--          </div>-->
+
+<!--          <album-dropdown :track="track" class="track-action" />-->
+<!--          <span class="text-neutral-400 text-sm">{{ secondsToMinutes(track.duration) }}</span>-->
+<!--        </li>-->
+<!--      </ul>-->
     </div>
 
     <transition

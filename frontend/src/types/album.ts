@@ -5,5 +5,6 @@ export interface Album {
   title: string
   cover: string
   releaseYear: string
+  artist: string
   tracks: Track[]
 }

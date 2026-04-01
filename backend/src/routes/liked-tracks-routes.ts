@@ -9,5 +9,6 @@ const router = express.Router()
 
 router.post('/:id', authMiddleware, paramsValidation(idParams), likedTracksController.addLikedTrack)
 router.get('/', authMiddleware, likedTracksController.getLikedTracks)
+router.delete('/:id', authMiddleware, paramsValidation(idParams), likedTracksController.removeLikedTrack)
 
 export default router

@@ -1,4 +1,5 @@
 import type { Playlist } from '@/types/playlist.ts'
+import type { Track } from '@/types/track.ts'
 
 export const apiPlaylists = {
   async createPlaylist(playlist: Playlist): Promise<Playlist> {
@@ -24,7 +25,7 @@ export const apiPlaylists = {
     return response.json()
   },
 
-  async editPlaylist(editedData: Playlist ) {
+  async editPlaylist(editedData: Playlist) {
     const { id, ...rest } = editedData
     const response = await fetch(`/api/playlists/${id}`, {
       method: 'PATCH',
@@ -32,7 +33,16 @@ export const apiPlaylists = {
         'Content-Type': 'application/json',
       },
       credentials: 'include',
-      body: JSON.stringify(rest)
+      body: JSON.stringify(rest),
+    })
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
+    return response.json()
+  },
+
+  async addTrackToPlaylist({track, playlist}: {track: Track, playlist: Playlist}) {
+    const response= await fetch(`/api/playlists/${playlist.id}/${track.id}`, {
+      method: 'POST',
+      credentials: 'include',
     })
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
     return response.json()

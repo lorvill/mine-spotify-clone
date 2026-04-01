@@ -37,14 +37,14 @@ function resetUrl() {
         class="flex items-center justify-center w-10 h-10 rounded-full bg-[rgba(205,197,194,0.2)] mr-1"
         title="Home"
       >
-        <img src="/images/icons/home.png" class="w-6 h-6 object-contain link-img" alt="Home" />
+        <img src="@/assets/icons/home.png" class="w-6 h-6 object-contain link-img" alt="Home" />
       </router-link>
     </div>
 
     <form class="spotify-search relative flex items-center group">
       <input name="s" type="search" placeholder="What do you want to play?" class="search-input" />
       <img
-        src="/images/icons/search.png"
+        src="@/assets/icons/search.png"
         alt="search icon"
         class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 invert-100 opacity-70 group-focus-within:opacity-100 cursor-pointer"
       />

@@ -36,5 +36,11 @@ export const playlistService = {
 
   async editPlaylist(id: number, data: Prisma.PlaylistUpdateInput) {
     return prisma.playlist.update({ where: { id }, data })
+  },
+
+  async addTrack(playlistId: number, trackId: number) {
+    return prisma.playlistTrack.create({
+      data: { playlistId, trackId }
+    })
   }
 }

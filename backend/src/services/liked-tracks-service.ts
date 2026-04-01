@@ -32,5 +32,15 @@ export const likedTracksService = {
         track: { include: { album: { include: { artist: true }}}}
       }
     })
+  },
+
+  async removeTrack(trackId: number, userId: number) {
+    const likedTrack = await prisma.likedTrack.findFirst({
+      where: { trackId, userId }
+    })
+
+    if (!likedTrack) throw new NotFoundError('Liked track not found')
+
+    return prisma.likedTrack.delete({ where: { id: likedTrack.id } })
   }
 }
