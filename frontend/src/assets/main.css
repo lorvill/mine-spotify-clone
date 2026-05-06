@@ -18,3 +18,8 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
+
+p, h1, h2, h3 {
+    user-select: none;
+}
+

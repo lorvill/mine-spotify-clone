@@ -2,11 +2,12 @@ import {useMutation, useQueryClient } from '@tanstack/vue-query'
 import { apiPlaylists } from '@/api/playlists.ts'
 import { playlistKeys } from '@/utils/queryKeysFactory.ts'
 import { useToast } from 'vue-toastification'
+import { apiLikedTracks } from '@/api/track.ts'
 
 const toast = useToast()
 
 export function usePlaylistDropdown(){
-  const { deletePlaylist, editPlaylist } = apiPlaylists
+  const { deletePlaylist, editPlaylist, addTrackToPlaylist } = apiPlaylists
   const queryClient = useQueryClient()
 
   const deletePlaylistMutation = useMutation({
@@ -38,8 +39,19 @@ export function usePlaylistDropdown(){
     }
   })
 
+  const addTrackMutation = useMutation({
+    mutationFn: addTrackToPlaylist,
+    onSuccess: async (data, variables) => {
+      await queryClient.invalidateQueries({
+        queryKey: playlistKeys.currentPlaylist(variables.playlist.id)
+      })
+    },
+  })
+
+
   return {
     deletePlaylistMutation,
     editPlaylistMutation,
+    addToPlaylist: addTrackMutation.mutate
   }
 }

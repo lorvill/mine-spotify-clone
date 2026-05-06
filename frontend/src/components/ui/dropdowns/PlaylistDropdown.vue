@@ -49,8 +49,14 @@ async function openEditModal(playlist: Playlist) {
 
 <template>
   <the-dropdown v-model="isOpened">
-    <the-dropdown-item @click.stop="openEditModal(playlist)">Edit</the-dropdown-item>
-    <the-dropdown-item @click.stop="openDeleteConfirm(playlist)">Delete</the-dropdown-item>
+    <the-dropdown-item @click.stop="openEditModal(playlist)">
+      <img src="@/assets/icons/pen.png" class="w-4 h-4 invert opacity-70" />
+      Edit details
+    </the-dropdown-item>
+    <the-dropdown-item @click.stop="openDeleteConfirm(playlist)">
+      <img src="@/assets/icons/remove.png" class="w-4 h-4 invert opacity-70" />
+      Delete
+    </the-dropdown-item>
   </the-dropdown>
 
   <delete-confirmation-modal
